@@ -4,7 +4,7 @@ A modern, responsive client list table with advanced multi-criteria sorting func
 
 ## 🚀 Live Demo
 
-**Repository**: [https://github.com/Varuntd123/Client_list_table](https://github.com/Varuntd123/Client_list_table)
+**Repository**: [https://github.com/Varuntd123/Client_table](https://github.com/Varuntd123/Client_table)
 
 ## ✨ Features
 
@@ -26,8 +26,8 @@ A modern, responsive client list table with advanced multi-criteria sorting func
 
 1. **Clone the repository:**
 ```bash
-git clone https://github.com/Varuntd123/Client_list_table.git
-cd Client_list_table
+git clone https://github.com/Varuntd123/Client_table.git
+cd Client_table
 ```
 
 2. **Install dependencies:**
