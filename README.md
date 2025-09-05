@@ -1,109 +1,112 @@
 # Client List Table - Multi-Sort Demo
 
-A modern, responsive client list table with advanced multi-sort functionality and drag-and-drop priority ordering.
+A modern, responsive client list table with advanced multi-criteria sorting functionality built with Next.js, TypeScript, and Tailwind CSS.
 
-## 🚀 Features
+## 🚀 Live Demo
 
-- **Multi-Sort Capability**: Add multiple sort criteria with different priorities
-- **Drag & Drop Reordering**: Change sort priority by dragging criteria up/down
-- **Ascending/Descending Toggle**: Switch between sort directions with one click
-- **Persistent Configuration**: Sort settings are saved to localStorage
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-- **Modern UI**: Built with Tailwind CSS and shadcn/ui components
-- **Smooth Animations**: Subtle transitions and hover effects
+**Repository**: [https://github.com/Varuntd123/Client_list_table](https://github.com/Varuntd123/Client_list_table)
 
-## 🛠️ Tech Stack
+## ✨ Features
 
-- **Next.js 14** with App Router
-- **TypeScript** for type safety
-- **Tailwind CSS** for styling
-- **@dnd-kit** for drag-and-drop functionality
-- **Lucide React** for icons
+- **Multi-criteria Sorting**: Add multiple sort criteria with intuitive sidebar panel
+- **Real-time Updates**: Table updates instantly as you modify sort criteria
+- **Persistent State**: Sort configuration saved to localStorage and URL parameters
+- **Responsive Design**: Clean, modern UI matching reference design specifications
+- **TypeScript**: Full type safety throughout the application
+- **VS Code Ready**: Complete debugging and development setup included
 
-## 📦 Installation
+## 🛠️ Quick Start
 
-1. Clone or download the project
-2. Navigate to the project directory:
-   ```bash
-   cd client-list-table
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+- Git
 
-## 🎯 How to Use
+### Installation
 
-### Adding Sort Criteria
-1. Click the "Add Sort" button in the Sort Configuration panel
-2. Select the field you want to sort by (Name, Email, Status, Created At, Updated At)
-3. Choose ascending or descending order
+1. **Clone the repository:**
+```bash
+git clone https://github.com/Varuntd123/Client_list_table.git
+cd Client_list_table
+```
 
-### Reordering Sort Priority
-1. Grab the grip handle (⋮⋮) on any sort criterion
-2. Drag it up or down to change its priority
-3. Higher criteria in the list have higher priority
+2. **Install dependencies:**
+```bash
+npm install
+```
 
-### Toggling Sort Direction
-- Click the direction button (Ascending/Descending) to switch between asc/desc
+3. **Run development server:**
+```bash
+npm run dev
+```
 
-### Removing Sort Criteria
-- Click the X button on any criterion to remove it
+4. **Open browser:**
+Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 🎯 Usage
+
+### Sort Configuration Panel
+- **Left Sidebar**: Dedicated sort configuration panel
+- **Add Sort Button**: Blue button to add new sort criteria
+- **Field Selection**: Choose from Client ID, Name, Email, Status, Created At, Updated At
+- **Direction Toggle**: Switch between Ascending/Descending
+- **Remove Criteria**: Click × to remove individual criteria
+
+### Features
+- **Real-time Sorting**: Changes apply immediately
+- **Multi-criteria Support**: Add up to 6 different sort fields
+- **State Persistence**: Configuration saved across sessions
+- **URL Sharing**: Sort state reflected in URL parameters
 
 ## 🏗️ Project Structure
 
 ```
-src/
-├── app/
-│   ├── globals.css          # Global styles and CSS variables
-│   ├── layout.tsx           # Root layout component
-│   └── page.tsx             # Main page component
-├── components/
-│   ├── ui/                  # Reusable UI components
-│   │   ├── badge.tsx
-│   │   ├── button.tsx
-│   │   ├── card.tsx
-│   │   └── select.tsx
-│   ├── ClientTable.tsx      # Main table component
-│   └── SortPanel.tsx        # Sort configuration panel
-├── data/
-│   └── mockClients.ts       # Mock client data
-├── hooks/
-│   └── useLocalStorage.ts   # localStorage persistence hook
-├── lib/
-│   ├── sorting.ts           # Sorting logic and utilities
-│   └── utils.ts             # General utility functions
-└── types/
-    └── client.ts            # TypeScript type definitions
+client-list-table/
+├── src/
+│   ├── app/
+│   │   ├── globals.css          # Tailwind CSS imports
+│   │   ├── layout.tsx           # Root layout
+│   │   └── page.tsx             # Main page with Sort Configuration Panel
+│   ├── components/
+│   │   ├── ClientTable.tsx      # Data table component
+│   │   └── ui/                  # Reusable UI components
+│   ├── data/
+│   │   └── mockClients.ts       # Sample client data
+│   ├── hooks/
+│   │   ├── useLocalStorage.ts   # localStorage persistence
+│   │   └── useUrlParams.ts      # URL parameter sync
+│   ├── lib/
+│   │   ├── sorting.ts           # Multi-criteria sorting logic
+│   │   └── utils.ts             # Utility functions
+│   └── types/
+│       └── client.ts            # TypeScript definitions
+├── vscode-*.json                # VS Code configuration files
+├── setup-vscode.bat             # Automated VS Code setup
+└── README-VSCODE.md             # VS Code setup guide
 ```
 
-## 🎨 Key Components
+## 🔧 VS Code Development
 
-### ClientTable
-- Displays client data in a responsive table format
-- Shows status badges with different colors
-- Formats dates in a readable format
+### Quick Setup
+```bash
+# Run automated setup
+.\setup-vscode.bat
 
-### SortPanel
-- Manages sort criteria configuration
-- Implements drag-and-drop reordering with @dnd-kit
-- Provides intuitive controls for adding/removing criteria
+# Open in VS Code
+code .
+```
 
-### Multi-Sort Logic
-- Applies multiple sort criteria in priority order
-- Handles different data types (strings, dates, enums)
-- Supports both ascending and descending directions
+### Debugging
+- **F5**: Start debugging (server-side, client-side, or full-stack)
+- **Breakpoints**: Set breakpoints in TypeScript/React code
+- **IntelliSense**: Full TypeScript and Tailwind CSS support
 
-## 🔧 Customization
+## 📋 Available Scripts
 
-### Adding New Fields
-1. Update the `Client` interface in `src/types/client.ts`
-2. Add the field to `SortableField` type
+- `npm run dev` - Start development server
+- `npm run build` - Build for production  
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 3. Update `getFieldDisplayName` in `src/lib/sorting.ts`
 4. Add the field to the table in `ClientTable.tsx`
 
