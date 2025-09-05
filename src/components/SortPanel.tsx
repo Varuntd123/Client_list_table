@@ -31,7 +31,7 @@ interface SortPanelProps {
   onCriteriaChange: (criteria: SortCriterion[]) => void;
 }
 
-const availableFields: SortableField[] = ['name', 'email', 'status', 'createdAt', 'updatedAt'];
+const availableFields: SortableField[] = ['clientId', 'name', 'email', 'status', 'createdAt', 'updatedAt'];
 
 function SortableItem({ criterion, onUpdate, onRemove }: {
   criterion: SortCriterion;
@@ -115,47 +115,62 @@ export function SortPanel({ criteria, onCriteriaChange }: SortPanelProps) {
     })
   );
 
+  const [pendingCriteria, setPendingCriteria] = useState<SortCriterion[]>(criteria);
+  const [dirty, setDirty] = useState(false);
+
+  // Sync pendingCriteria with criteria when criteria changes externally
+  useEffect(() => {
+    setPendingCriteria(criteria);
+    setDirty(false);
+  }, [criteria]);
+
   const addCriterion = () => {
-    const usedFields = new Set(criteria.map(c => c.field));
+    const usedFields = new Set(pendingCriteria.map(c => c.field));
     const availableField = availableFields.find(field => !usedFields.has(field));
-    
     if (availableField) {
       const newCriterion: SortCriterion = {
         id: `sort-${Date.now()}`,
         field: availableField,
         direction: 'asc',
       };
-      onCriteriaChange([...criteria, newCriterion]);
+      setPendingCriteria([...pendingCriteria, newCriterion]);
+      setDirty(true);
     }
   };
 
   const updateCriterion = (id: string, field: SortableField, direction: SortDirection) => {
-    onCriteriaChange(
-      criteria.map(c => c.id === id ? { ...c, field, direction } : c)
+    setPendingCriteria(
+      pendingCriteria.map(c => c.id === id ? { ...c, field, direction } : c)
     );
+    setDirty(true);
   };
 
   const removeCriterion = (id: string) => {
-    onCriteriaChange(criteria.filter(c => c.id !== id));
+    setPendingCriteria(pendingCriteria.filter(c => c.id !== id));
+    setDirty(true);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
-
     if (over && active.id !== over.id) {
-      const oldIndex = criteria.findIndex(c => c.id === active.id);
-      const newIndex = criteria.findIndex(c => c.id === over.id);
-      
-      onCriteriaChange(arrayMove(criteria, oldIndex, newIndex));
+      const oldIndex = pendingCriteria.findIndex(c => c.id === active.id);
+      const newIndex = pendingCriteria.findIndex(c => c.id === over.id);
+      setPendingCriteria(arrayMove(pendingCriteria, oldIndex, newIndex));
+      setDirty(true);
     }
   };
 
-  const canAddMore = criteria.length < availableFields.length;
+  const canAddMore = pendingCriteria.length < availableFields.length;
+
+  const handleApplySort = () => {
+    onCriteriaChange(pendingCriteria);
+    setDirty(false);
+  };
 
   return (
     <div className="space-y-4 p-4 border rounded-lg bg-muted/20 transition-all duration-200">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Sort Configuration</h3>
+        <h3 className="text-lg font-semibold">Sort By</h3>
         <Button
           onClick={addCriterion}
           disabled={!canAddMore}
@@ -167,7 +182,7 @@ export function SortPanel({ criteria, onCriteriaChange }: SortPanelProps) {
         </Button>
       </div>
 
-      {criteria.length === 0 ? (
+      {pendingCriteria.length === 0 ? (
         <div className="text-center py-8 text-muted-foreground">
           No sort criteria added. Click "Add Sort" to get started.
         </div>
@@ -177,9 +192,9 @@ export function SortPanel({ criteria, onCriteriaChange }: SortPanelProps) {
           collisionDetection={closestCenter}
           onDragEnd={handleDragEnd}
         >
-          <SortableContext items={criteria.map(c => c.id)} strategy={verticalListSortingStrategy}>
+          <SortableContext items={pendingCriteria.map(c => c.id)} strategy={verticalListSortingStrategy}>
             <div className="space-y-2">
-              {criteria.map((criterion, index) => (
+              {pendingCriteria.map((criterion, index) => (
                 <div key={criterion.id} className="flex items-center gap-2">
                   <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-medium">
                     {index + 1}
@@ -197,6 +212,16 @@ export function SortPanel({ criteria, onCriteriaChange }: SortPanelProps) {
           </SortableContext>
         </DndContext>
       )}
+      <div className="flex justify-end mt-4">
+        <Button
+          variant="default"
+          size="lg"
+          onClick={handleApplySort}
+          disabled={!dirty}
+        >
+          Apply Sort
+        </Button>
+      </div>
     </div>
   );
 }

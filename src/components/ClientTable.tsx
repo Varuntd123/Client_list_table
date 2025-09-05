@@ -28,9 +28,12 @@ export function ClientTable({ clients }: ClientTableProps) {
         <table className="w-full">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
-                Name
-              </th>
+                <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                  Client ID
+                </th>
+                <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                  Name
+                </th>
               <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
                 Email
               </th>
@@ -46,27 +49,30 @@ export function ClientTable({ clients }: ClientTableProps) {
             </tr>
           </thead>
           <tbody>
-            {clients.map((client) => (
-              <tr key={client.id} className="border-b transition-colors hover:bg-muted/50">
-                <td className="p-4 align-middle font-medium">
-                  {client.name}
-                </td>
-                <td className="p-4 align-middle text-muted-foreground">
-                  {client.email}
-                </td>
-                <td className="p-4 align-middle">
-                  <Badge variant={getStatusVariant(client.status)}>
-                    {client.status}
-                  </Badge>
-                </td>
-                <td className="p-4 align-middle text-muted-foreground">
-                  {formatDate(client.createdAt)}
-                </td>
-                <td className="p-4 align-middle text-muted-foreground">
-                  {formatDate(client.updatedAt)}
-                </td>
-              </tr>
-            ))}
+              {clients.map((client) => (
+                <tr key={client.id} className="border-b transition-colors hover:bg-muted/50">
+                  <td className="p-4 align-middle text-blue-600 font-bold">
+                    {client.clientId}
+                  </td>
+                  <td className="p-4 align-middle font-medium">
+                    {client.name}
+                  </td>
+                  <td className="p-4 align-middle text-muted-foreground">
+                    {client.email}
+                  </td>
+                  <td className="p-4 align-middle">
+                    <Badge variant={getStatusVariant(client.status)}>
+                      {client.status}
+                    </Badge>
+                  </td>
+                  <td className="p-4 align-middle text-muted-foreground">
+                    {formatDate(client.createdAt)}
+                  </td>
+                  <td className="p-4 align-middle text-muted-foreground">
+                    {formatDate(client.updatedAt)}
+                  </td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </div>

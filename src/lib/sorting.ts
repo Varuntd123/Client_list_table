@@ -33,7 +33,8 @@ export function applySorting(clients: Client[], criteria: SortCriterion[]): Clie
 
 export function getFieldDisplayName(field: string): string {
   const fieldNames: Record<string, string> = {
-    name: 'Name',
+    clientId: 'Client ID',
+    name: 'Client Name',
     email: 'Email',
     createdAt: 'Created At',
     updatedAt: 'Updated At',
